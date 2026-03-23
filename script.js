@@ -98,6 +98,105 @@ const entryDiv = document.getElementById('entry');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
 
+
+// Helper to convert scripture references to links
+function scriptureToLink(ref) {
+  // Map book names to URL fragments
+  const bookMap = {
+    'D&C': 'dc',
+    'Doctrine and Covenants': 'dc',
+    'Jacob': 'bofm/jacob',
+    'Matthew': 'nt/matt',
+    '2 Thessalonians': 'nt/2-thes',
+    '2 Nephi': 'bofm/2-ne',
+    '1 Nephi': 'bofm/1-ne',
+    'Mosiah': 'bofm/mosiah',
+    'Alma': 'bofm/alma',
+    'Helaman': 'bofm/hel',
+    '3 Nephi': 'bofm/3-ne',
+    '4 Nephi': 'bofm/4-ne',
+    'Ether': 'bofm/ether',
+    'Moroni': 'bofm/moroni',
+    'Moses': 'pgp/moses',
+    'Abraham': 'pgp/abr',
+    'Articles of Faith': 'pgp/a-of-f',
+    'Revelation': 'nt/rev',
+    'John': 'nt/john',
+    'Luke': 'nt/luke',
+    'Mark': 'nt/mark',
+    'Acts': 'nt/acts',
+    'Romans': 'nt/rom',
+    'Galatians': 'nt/gal',
+    'Ephesians': 'nt/eph',
+    'Philippians': 'nt/philip',
+    'Colossians': 'nt/col',
+    '1 Thessalonians': 'nt/1-thes',
+    'Hebrews': 'nt/heb',
+    'James': 'nt/james',
+    'Peter': 'nt/1-pet',
+    'Jude': 'nt/jude',
+    'Genesis': 'ot/gen',
+    'Exodus': 'ot/ex',
+    'Leviticus': 'ot/lev',
+    'Numbers': 'ot/num',
+    'Deuteronomy': 'ot/deut',
+    'Joshua': 'ot/josh',
+    'Judges': 'ot/judg',
+    'Ruth': 'ot/ruth',
+    '1 Samuel': 'ot/1-sam',
+    '2 Samuel': 'ot/2-sam',
+    '1 Kings': 'ot/1-kgs',
+    '2 Kings': 'ot/2-kgs',
+    '1 Chronicles': 'ot/1-chr',
+    '2 Chronicles': 'ot/2-chr',
+    'Ezra': 'ot/ezra',
+    'Nehemiah': 'ot/nehem',
+    'Esther': 'ot/esth',
+    'Job': 'ot/job',
+    'Psalms': 'ot/ps',
+    'Proverbs': 'ot/prov',
+    'Ecclesiastes': 'ot/eccl',
+    'Song of Solomon': 'ot/song',
+    'Isaiah': 'ot/isa',
+    'Jeremiah': 'ot/jer',
+    'Lamentations': 'ot/lam',
+    'Ezekiel': 'ot/ezek',
+    'Daniel': 'ot/dan',
+    'Hosea': 'ot/hosea',
+    'Joel': 'ot/joel',
+    'Amos': 'ot/amos',
+    'Obadiah': 'ot/obad',
+    'Jonah': 'ot/jonah',
+    'Micah': 'ot/micah',
+    'Nahum': 'ot/nahum',
+    'Habakkuk': 'ot/hab',
+    'Zephaniah': 'ot/zeph',
+    'Haggai': 'ot/hag',
+    'Zechariah': 'ot/zech',
+    'Malachi': 'ot/mal',
+  };
+  // Example: D&C 132:1,40,45; Jacob 2:27-30
+  // Split by semicolon for multiple refs
+  return ref.split(';').map(part => {
+    const match = part.trim().match(/^([A-Za-z0-9 &]+)\s+(\d+)(?::([\d,\-]+))?$/);
+    if (!match) return part.trim();
+    const book = match[1].trim();
+    const chapter = match[2];
+    const verses = match[3] ? match[3].replace(/\s/g, '') : '';
+    const urlBook = bookMap[book] || book.toLowerCase().replace(/\s/g, '-');
+    let url = `https://www.churchofjesuschrist.org/study/scriptures/${urlBook}/${chapter}`;
+    if (verses) url += `?id=${verses}`;
+    return `<a href="${url}" target="_blank" rel="noopener">${part.trim()}</a>`;
+  }).join('; ');
+}
+
+function linkScriptures(html) {
+  // Replace <span class="scripture">...</span> with linked version
+  return html.replace(/<span class="scripture">(.*?)<\/span>/g, (m, ref) => {
+    return `<span class="scripture">${scriptureToLink(ref)}</span>`;
+  });
+}
+
 function renderEntry(idx) {
   const e = entries[idx];
   // Parse date string as YYYY-MM-DD to avoid timezone issues
@@ -110,7 +209,7 @@ function renderEntry(idx) {
   entryDiv.innerHTML = `
     <div class="date">${formattedDate}</div>
     <h2>${e.title}</h2>
-    <div class="entry-content">${e.content}</div>
+    <div class="entry-content">${linkScriptures(e.content)}</div>
   `;
   prevBtn.disabled = idx === 0;
   nextBtn.disabled = idx === entries.length - 1;
