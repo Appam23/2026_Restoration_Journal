@@ -49,7 +49,8 @@ const entries = [
     date: '2026-02-11',
     title: 'Study Focus',
     content: `
-      Read: Doctrine and Covenants 101 and 105.
+      Read: 
+      <span class="scripture">D&C 101; D&C 105</span>
     `
   },
   {
