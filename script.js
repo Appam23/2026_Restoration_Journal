@@ -1,6 +1,7 @@
 // Journal Entries (Expand as needed)
 const entries = [
   {
+      // ...existing entries...
     date: '2026-01-07', 
     title: 'Apostasy and Restoration',
     content: `
@@ -64,7 +65,7 @@ const entries = [
     date: '2026-02-25',
     title: 'Vision and Further Revelation',
     content: `
-      <span class="scripture">D&C 76:50-54; 95:8</span>
+      <span class="scripture">D&C 76:50-54; D&C 95:8</span>
     `
   },
   {
@@ -88,6 +89,15 @@ const entries = [
     content: `
       <b>Eternal Marriage:</b> <span class="scripture">D&C 49:15-17; 132:19</span><br>
       <b>Plural Marriage:</b> <span class="scripture">D&C 132:1,40,45; Jacob 2:27-30</span>
+    `
+  },
+  {
+    date: '2026-03-25',
+    title: 'The Prophetic Mission and the Martyrdom of Joseph Smith',
+    content: `
+      <b>Scriptures:</b> <span class="scripture">D&C 135:1-3; 124:1</span><br>
+      Read: <span class="scripture">Joseph Smith - History 1:33</span><br>
+      The negative commentary … Ensign or Laguna, Nov. 2014, 30) <i>Niel L. Anderson</i>.
     `
   },
 ];
