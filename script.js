@@ -100,6 +100,14 @@ const entries = [
       The negative commentary … Ensign or Laguna, Nov. 2014, 30) <i>Niel L. Anderson</i>.
     `
   },
+  {
+    date: '2026-04-01',
+    title: 'The revelation of the Priesthood',
+    content: `
+      <span class="scripture">2 Nephi 26:33</span><br>
+      <span class="scripture">Galatians 3:28</span>
+    `
+  },
 ];
 // Sort entries by date ascending
 entries.sort((a, b) => a.date.localeCompare(b.date));
